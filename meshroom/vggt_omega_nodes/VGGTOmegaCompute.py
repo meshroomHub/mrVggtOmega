@@ -5,7 +5,7 @@ from meshroom.core.utils import VERBOSE_LEVEL
 
 
 class VGGTOmegaCompute(desc.Node):
-    category = "vggt"
+    category = "Sparse Reconstruction/Feed-Forward"
 
     documentation = """ A wrapper for VGGT-Omega method to extract poses and depthmaps """
 
