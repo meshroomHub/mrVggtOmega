@@ -9,7 +9,8 @@ class VGGTOmegaCompute(desc.Node):
 
     documentation = """ A wrapper for VGGT-Omega method to extract poses and depthmaps """
 
-    gpu = desc.Level.INTENSIVE
+    # Resolved per node instance by Meshroom (the callable receives the node)
+    gpu = lambda node: desc.Level.EXTREME if node.useExtremeGpuLevel.value else desc.Level.INTENSIVE
 
     size = desc.DynamicNodeSize('input')
 
@@ -40,6 +41,13 @@ class VGGTOmegaCompute(desc.Node):
             label="Shared Intrinsic",
             description="Keep one intrinsic per input intrinsic group, using the median of the per-view estimated focals.\n"
                         "If disabled, each view gets its own intrinsic.",
+            value=False,
+        ),
+        desc.BoolParam(
+            name="useExtremeGpuLevel",
+            label="Use Extreme GPU Level",
+            description="Declare an EXTREME GPU level instead of INTENSIVE, so the node is submitted\n"
+                        "to the most powerful GPUs on the render farm (e.g. for large image sets).",
             value=False,
         ),
         desc.ChoiceParam(
